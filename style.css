@@ -1,56 +1,98 @@
-body{
+* {
+    box-sizing: border-box;
+}
+
+body {
     margin: 0;
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 120vh;
+    padding: 24px;
     background-color: hsl(0, 0%, 95%);
-}
-#calculator{
     font-family: Arial, sans-serif;
+}
+
+#calculator {
+    width: min(100%, 420px);
     background-color: hsl(0, 0%, 15%);
     border-radius: 15px;
-    max-width: 500px;
     overflow: hidden;
+    box-shadow: 0 12px 30px rgb(0 0 0 / 18%);
 }
-#display{
+
+#display {
+    display: block;
     width: 100%;
-    padding: 20px;
-    font-size: 5rem;
-    text-align: left;
+    min-width: 0;
+    padding: 24px 20px;
+    font-size: clamp(2.5rem, 10vw, 4rem);
+    text-align: right;
     border: none;
+    outline: none;
     background-color: hsl(0, 0%, 20%);
     color: white;
 }
-#keys{
+
+#keys {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 10px;
-    padding: 25px;
+    padding: 20px;
 }
-button{
-    width: 100px;
-    height: 100px;
-    border-radius: 50px;
+
+button {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
     border: none;
     background-color: hsl(0, 0%, 30%);
     color: white;
-    font-size: 3rem;
+    font-size: clamp(1.4rem, 6vw, 2rem);
     font-weight: bold;
     cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.15s ease;
 }
-button:hover{
+
+button:hover {
     background-color: hsl(0, 0%, 40%);
 }
-button:active{
+
+button:active {
+    transform: scale(0.96);
     background-color: hsl(0, 0%, 50%);
 }
-.operator-btn{
+
+button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+
+.operator-btn {
     background-color: hsl(35, 100%, 55%);
 }
-.operator-btn:hover{
+
+.operator-btn:hover {
     background-color: hsl(35, 100%, 65%);
 }
-.operator-btn:active{
+
+.operator-btn:active {
     background-color: hsl(35, 100%, 75%);
+}
+
+@media (max-width: 360px) {
+    #keys {
+        gap: 7px;
+        padding: 14px;
+    }
+
+    #display {
+        padding: 20px 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    button {
+        transition: none;
+    }
 }
